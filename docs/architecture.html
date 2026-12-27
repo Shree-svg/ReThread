@@ -191,7 +191,7 @@
 const tt = document.getElementById('tt');
 function tip(el, text) {
   el.addEventListener('mouseenter', e => {
-    tt.innerHTML = text; 
+    tt.textContent = text; 
     tt.style.display = 'block';
     setTimeout(() => tt.classList.add('show'), 10);
     tt.style.left = (e.clientX+12)+'px'; tt.style.top = (e.clientY-8)+'px';
