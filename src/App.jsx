@@ -236,7 +236,8 @@ export default function App() {
         return initialMockProducts;
       }
       const saved = localStorage.getItem('rethread_products');
-      return saved ? JSON.parse(saved) : initialMockProducts;
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) ? parsed : initialMockProducts;
     } catch (e) {
       return initialMockProducts;
     }
@@ -245,14 +246,16 @@ export default function App() {
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem('rethread_cart');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) ? parsed : [];
     } catch (e) { return []; }
   });
 
   const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = localStorage.getItem('rethread_wishlist');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) ? parsed : [];
     } catch (e) { return []; }
   });
 
